@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fashion Shop Admin</title><link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="theme.css?v=7"></head>
+<body><main class="admin-wrap">
+  <section class="app">
+    <header><div class="logo">FS</div><div class="brand"><h1>Shop Admin Dashboard</h1><p>Manage sample products and customer orders.</p></div><a href="/">Back to assistant</a></header>
+    <section class="panel" id="access-panel"><h2 id="access-title">Staff sign-in</h2>
+      <form id="login-form" class="auth-form" hidden>
+        <label>Username<input name="username" autocomplete="username" required maxlength="60"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <form id="setup-form" class="auth-form" hidden>
+        <p class="note">First-time set-up: create the shop owner's account. Paste the ADMIN_TOKEN value from your .env file to prove you run this server. It is used only this once.</p>
+        <label>Set-up token (ADMIN_TOKEN)<input name="setup_token" type="password" autocomplete="off" required maxlength="200"></label>
+        <label>Owner username<input name="username" autocomplete="username" required maxlength="40" pattern="[A-Za-z0-9._-]{3,40}"></label>
+        <label>Password (10+ characters)<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+        <button type="submit">Create owner account</button>
+      </form>
+      <div id="signed-in" class="signed-in" hidden><span id="signed-in-as"></span><button id="logout" type="button" class="secondary">Sign out</button></div>
+      <p id="admin-status" class="status" role="status"></p></section>
+    <div id="dashboard" hidden>
+      <div class="admin-grid">
+        <div class="metric"><span>Products</span><strong id="metric-products">—</strong></div>
+        <div class="metric"><span>Orders</span><strong id="metric-orders">—</strong></div>
+        <div class="metric"><span>Order revenue</span><strong id="metric-revenue">—</strong></div>
+        <div class="metric"><span>Low-stock products</span><strong id="metric-low">—</strong></div>
+      </div>
+      <section class="panel" id="analytics-panel">
+        <div class="panel-head"><h2>Shop insights</h2>
+          <label class="inline-control">Period
+            <select id="analytics-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+          </label>
+        </div>
+        <div class="admin-grid metrics-5">
+          <div class="metric"><span>Conversations with the assistant</span><strong id="a-conversations">—</strong><small id="a-turns" class="note"></small></div>
+          <div class="metric"><span>Chat → cart</span><strong id="a-cart-rate">—</strong><small class="note">conversations where something was added to the cart</small></div>
+          <div class="metric"><span>Chat → order</span><strong id="a-order-rate">—</strong><small id="a-orders-after-chat" class="note"></small></div>
+          <div class="metric"><span>Sales in period</span><strong id="a-revenue">—</strong><small id="a-orders" class="note"></small></div>
+          <div class="metric"><span>Assistant reply time</span><strong id="a-response">—</strong><small id="a-response-detail" class="note"></small></div>
+        </div>
+        <h3>Sales per day</h3>
+        <div id="sales-chart" class="sales-chart"></div>
+        <details class="note"><summary>Show sales as a table</summary><div class="table-scroll"><table><thead><tr><th>Day</th><th>Orders</th><th>Sales</th></tr></thead><tbody id="sales-table"></tbody></table></div></details>
+        <div class="insight-grid">
+          <div><h3>What customers ask about</h3><table><thead><tr><th>Topic</th><th>Messages</th></tr></thead><tbody id="topics-table"></tbody></table></div>
+          <div><h3>Most-asked questions</h3><table><thead><tr><th>Question</th><th>Times</th></tr></thead><tbody id="questions-table"></tbody></table></div>
+          <div><h3>Searches with no matching product</h3><p class="note">What customers wanted but the shop didn't have in stock: ideas for what to stock.</p><table><thead><tr><th>Search</th><th>Times</th></tr></thead><tbody id="unmatched-table"></tbody></table></div>
+          <div><h3>Conversion by channel</h3><table><thead><tr><th>Channel</th><th>Conversations</th><th>→ cart</th><th>→ order</th></tr></thead><tbody id="conversion-table"></tbody></table></div>
+          <div><h3>Top products</h3><table><thead><tr><th>Product</th><th>Sold</th><th>Sales</th></tr></thead><tbody id="top-products-table"></tbody></table></div>
+          <div><h3>Languages</h3><table><thead><tr><th>Language</th><th>Messages</th><th>Share</th></tr></thead><tbody id="languages-table"></tbody></table></div>
+        </div>
+      </section>
+      <section class="panel"><h2>Stock alerts and customer demand</h2>
+        <p id="stock-alert-note" class="note"></p>
+        <div class="insight-grid">
+          <div><h3>Needs restocking</h3><table><thead><tr><th>Product</th><th>Stock</th></tr></thead><tbody id="low-stock-table"></tbody></table></div>
+          <div><h3>Waiting for "back in stock"</h3><table><thead><tr><th>Product</th><th>Customers</th></tr></thead><tbody id="waiting-table"></tbody></table></div>
+          <div><h3>Most saved to wishlists</h3><table><thead><tr><th>Product</th><th>Saves</th><th>Stock</th></tr></thead><tbody id="wished-table"></tbody></table></div>
+        </div>
+      </section>
+      <section class="panel"><h2>Conversation review</h2>
+        <p class="note">Read what customers asked and what the assistant answered. Flag a wrong or unhelpful answer with a note; flagged answers become test cases later.</p>
+        <form id="conversation-filters" class="filter-row">
+          <select name="channel"><option value="">All channels</option><option value="web">Web chat</option><option value="voice">Web voice</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option></select>
+          <input name="q" placeholder="Search messages">
+          <label class="inline-control"><input type="checkbox" name="flagged"> Flagged only</label>
+          <button type="submit" class="secondary">Filter</button>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Last message</th><th>Channel</th><th>Turns</th><th>Outcome</th><th>Flags</th><th>Last activity</th><th></th></tr></thead><tbody id="conversations-table"></tbody></table></div>
+        <div id="transcript" class="transcript" hidden></div>
+        <h3>Open flags</h3>
+        <div class="table-scroll"><table><thead><tr><th>Customer asked</th><th>Assistant answered</th><th>Note</th><th></th></tr></thead><tbody id="reviews-table"></tbody></table></div>
+      </section>
+      <section class="panel"><h2>Add a product</h2>
+        <form id="product-form" class="admin-form">
+          <input name="name" placeholder="Product name" required><input name="category" placeholder="Category" required>
+          <input name="color" placeholder="Colour"><input name="size" placeholder="Sizes (S,M,L)">
+          <input name="price" type="number" min="0" step="0.01" placeholder="Price" required>
+          <input name="stock" type="number" min="0" step="1" placeholder="Stock" required>
+          <input name="image_url" placeholder="Image URL or /products/filename.jpg">
+          <input name="description" placeholder="Description">
+          <button type="submit">Add product</button>
+        </form>
+      </section>
+      <section class="panel"><h2>Inventory</h2><div class="table-scroll"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Image URL</th><th>Action</th></tr></thead><tbody id="products-table"></tbody></table></div></section>
+      <section class="panel"><h2>Orders</h2><div class="table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders-table"></tbody></table></div></section>
+      <section class="panel"><h2>Shop offers</h2><p class="note">Only active offers inside their validity dates are used by the RAG assistant and telephone responses.</p>
+        <form id="offer-form" class="admin-form">
+          <input name="title" placeholder="Offer title" required><input name="description" placeholder="Offer description">
+          <select name="discount_type"><option value="percentage">Percentage discount</option><option value="fixed">Fixed rupee discount</option></select>
+          <input name="discount_value" type="number" min="0.01" step="0.01" placeholder="Discount value" required>
+          <input name="coupon_code" placeholder="Coupon code"><input name="applicable_categories" placeholder="Categories (e.g. Shirts, Kurtis)">
+          <input name="starts_at" placeholder="Start date/time (ISO format, optional)"><input name="ends_at" placeholder="End date/time (ISO format, optional)">
+          <input name="terms" placeholder="Terms and conditions"><label><input name="active" type="checkbox" checked> Active</label>
+          <button type="submit">Add offer</button>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Offer</th><th>Discount</th><th>Validity</th><th>Status</th><th>Action</th></tr></thead><tbody id="offers-table"></tbody></table></div>
+      </section>
+      <section class="panel"><h2>Assistant search index</h2>
+        <p class="note">Products and offers are re-indexed automatically when you edit them here. Click Rebuild after editing <code>data/shop_faq.txt</code>.</p>
+        <p id="index-status" class="note">—</p>
+        <button id="index-rebuild" type="button" class="secondary">Rebuild search index</button>
+      </section>
+      <section class="panel"><h2>Customer messages (WhatsApp / SMS)</h2>
+        <p class="note">Order updates sent to customers who opted in. "Skipped" shows why nothing was sent (not configured, customer sent STOP, outside WhatsApp's 24-hour window without a template).</p>
+        <div class="table-scroll"><table><thead><tr><th>Order</th><th>Update</th><th>Channel</th><th>Status</th><th>Time</th></tr></thead><tbody id="notifications-table"></tbody></table></div>
+      </section>
+      <section class="panel" id="staff-panel" hidden><h2>Staff accounts</h2>
+        <p class="note">Owners can do everything. Staff can manage products, offers, orders and reviews, but can't delete products or offers, edit call consent, or manage accounts.</p>
+        <div class="table-scroll"><table><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Last sign-in</th><th>Action</th></tr></thead><tbody id="staff-table"></tbody></table></div>
+        <form id="staff-form" class="filter-row">
+          <input name="username" placeholder="New username" autocomplete="off" required maxlength="40" pattern="[A-Za-z0-9._-]{3,40}" aria-label="New username">
+          <input name="password" type="password" placeholder="Password (10+ characters)" required minlength="10" maxlength="200" autocomplete="new-password" aria-label="Password">
+          <select name="role" aria-label="Role"><option value="staff">Staff</option><option value="owner">Owner</option></select>
+          <button type="submit">Add account</button>
+        </form>
+      </section>
+      <section class="panel"><h2>Customer call consent records</h2><p class="note">Record consent only when it has been obtained and verified through the shop's approved process. This project does not initiate live outbound calls.</p>
+        <form id="consent-form" class="admin-form">
+          <input name="phone" placeholder="Phone in international format, e.g. +91..." required>
+          <input name="consent_scope" placeholder="Consent scope" value="promotional offers">
+          <input name="consent_source" placeholder="Verified consent source">
+          <select name="consent"><option value="true">Opted in</option><option value="false">Opted out</option></select>
+          <button type="submit">Save consent status</button>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Phone</th><th>Status</th><th>Scope</th><th>Recorded</th></tr></thead><tbody id="consents-table"></tbody></table></div>
+      </section>
+      <section class="panel"><h2>Outgoing campaign preview</h2><p class="note">Preview only. Live automated promotional dialing is intentionally disabled pending approved Indian telecom registration, numbering and provider authorization.</p><button id="campaign-preview" type="button">Preview offer call script</button><pre id="campaign-script" class="note"></pre></section>
+    </div>
+  </section>
+</main><script src="admin.js?v=6"></script><script src="admin-insights.js?v=6"></script></body></html>

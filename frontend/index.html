@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" class="intro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Shop · Dress the city</title>
+  <meta name="description" content="Shop jeans, tees, hoodies, kurtis and more. Ask our assistant in English, Hindi or Hinglish.">
+  <link rel="preload" href="fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bodoni-moda-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shop.css?v=7">
+  <noscript><style>.ov{display:none}html.intro .hero .sc{transform:none}html.intro .hero .dot{opacity:1}</style></noscript>
+</head>
+<body>
+  <!-- Load intro: two dark halves with a split star part to reveal the page. -->
+  <div class="ov ov-top" aria-hidden="true"><svg class="ov-star" viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg></div>
+  <div class="ov ov-bot" aria-hidden="true"><svg class="ov-star" viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg></div>
+
+  <header class="nav" id="nav">
+    <a class="logo bk" href="#top" data-go="0">Fashion Shop</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#drop" data-go="2">New in</a>
+      <a href="#looks" data-go="1">Looks</a>
+      <a href="#shop" data-go="3">Shop</a>
+      <a href="#shop" data-go="3" data-focus-chat>Assistant</a>
+      <a href="#campaign" data-go="4">About</a>
+    </nav>
+    <div class="nav-right">
+      <button id="search-toggle" class="icon-btn hide-xs" type="button" aria-label="Search products">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M17 17l7 7"/></svg>
+      </button>
+      <button id="saved-toggle" class="icon-btn" type="button" aria-label="Saved items">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 22S3.5 16.2 3.5 9.6A4.9 4.9 0 0 1 13 7.4a4.9 4.9 0 0 1 9.5 2.2C22.5 16.2 13 22 13 22z"/></svg>
+        <span class="count">(<span id="saved-count">0</span>)</span>
+      </button>
+      <button id="account-toggle" class="icon-btn hide-xs" type="button" aria-label="Your account" hidden>
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="13" cy="9" r="4.5"/><path d="M4.5 23c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7"/></svg>
+      </button>
+      <button id="cart-toggle" class="icon-btn" type="button" aria-label="Cart">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h20l-1.5 17h-17z"/><path d="M8.5 9V6.5a4.5 4.5 0 0 1 9 0V9"/></svg>
+        <span class="count">(<span id="cart-count">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="sec framed hero" id="top" aria-label="Welcome">
+      <div class="frame">
+        <div class="hero-ui">
+          <div class="label"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg><span>Drop 01</span></div>
+          <a class="btn solid" href="#shop" data-go="3"><span class="bl">Shop collection</span><svg class="arr" viewBox="0 0 25 20" aria-hidden="true"><path d="M1 10h21M14 2l8 8-8 8"/></svg></a>
+          <a class="btn outline" href="#shop" data-go="3" data-focus-chat><i class="fill" aria-hidden="true"></i><span class="bl">Ask the assistant</span><svg class="arr" viewBox="0 0 25 20" aria-hidden="true"><path d="M1 10h21M14 2l8 8-8 8"/></svg></a>
+        </div>
+        <div class="skater" role="img" aria-label="A skater in a grey tee and baggy jeans, carrying a board"></div>
+        <h1 class="headline" id="hero-h1"><span class="ln l1"><span class="sc bk">Dress the</span></span> <span class="ln l2"><span class="sc it">City<span class="dot">.</span></span></span></h1>
+      </div>
+    </section>
+
+    <!-- 2. LOOKS (runway) -->
+    <section class="sec framed looks" id="looks" aria-label="Looks">
+      <div class="frame">
+        <h2 class="looks-title bk">Looks</h2>
+        <div id="ring" class="ring">
+          <div class="model" data-i="0" role="img" aria-label="Model in a denim trucker jacket and jeans"></div>
+          <div class="model" data-i="1" role="img" aria-label="Model in a grey hoodie and cargo pants"></div>
+          <div class="model" data-i="2" role="img" aria-label="Model in a boxy tee, beanie and baggy jeans"></div>
+          <div class="tag tag1"><i class="lead"></i><span id="tag1-text">Winter hoodie</span></div>
+          <div class="tag tag2"><span id="tag2-text">Slim fit jeans</span><i class="lead"></i></div>
+        </div>
+        <div class="controls">
+          <button class="circ" id="look-prev" type="button" aria-label="Previous look"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M19 11H4M10 4l-7 7 7 7"/></svg></button>
+          <div class="pager" role="group" aria-label="Choose a look">
+            <button type="button" data-k="0" aria-label="Look 1" aria-current="true">1</button>
+            <button type="button" data-k="1" aria-label="Look 2">2</button>
+            <button type="button" data-k="2" aria-label="Look 3">3</button>
+          </div>
+          <button class="circ" id="look-next" type="button" aria-label="Next look"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 4l7 7-7 7"/></svg></button>
+        </div>
+        <button class="play" id="look-play" type="button" aria-pressed="true" aria-label="Play looks automatically"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg><span>Play</span></button>
+
+        <aside class="panel" id="look-panel" aria-live="polite">
+          <div class="plabel swap"><i class="sq"></i><span id="look-label">Look 1 / Drop 01</span></div>
+          <h3 class="pname swap" id="look-name">Winter hoodie look</h3>
+          <p class="pmeta swap" id="look-meta">Example model</p>
+          <div class="look-row" data-row="0">
+            <div class="prod swap"><img class="th" alt="" loading="lazy"><div><b class="pt"></b><span class="pp"></span></div></div>
+            <div class="ssize swap">Select size</div>
+            <div class="sizes swap" role="group"></div>
+          </div>
+          <div class="look-row" data-row="1">
+            <div class="prod swap"><img class="th" alt="" loading="lazy"><div><b class="pt"></b><span class="pp"></span></div></div>
+            <div class="ssize swap">Select size</div>
+            <div class="sizes swap" role="group"></div>
+          </div>
+          <button class="btn solid cta swap" id="look-add" type="button"><span class="bl" id="look-add-text">Add look</span><svg class="arr" viewBox="0 0 25 20" aria-hidden="true"><path d="M1 10h21M14 2l8 8-8 8"/></svg></button>
+          <p class="look-note" id="look-status" role="status">Styled looks. Shop items may differ in colour.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. NEW IN (pinned, slides sideways while you scroll) -->
+    <section class="sec drop" id="drop" aria-label="New in">
+      <div class="pin">
+        <div class="frame">
+          <div class="drop-head">
+            <h2 class="bk">New in</h2>
+            <a href="#shop" class="shop-all" data-go="3">Shop all <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 7h13M9 2l5 5-5 5"/></svg></a>
+          </div>
+          <div class="track" id="drop-track"></div>
+          <div class="progress" aria-hidden="true"><i id="drop-fill"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SHOP + ASSISTANT -->
+    <section class="shop" id="shop" aria-label="Shop and assistant">
+      <div class="shop-head">
+        <div class="label"><i class="sq"></i><span>The collection</span></div>
+        <h2><span class="bk">Shop the</span> <span class="it">collection.</span></h2>
+        <p>Browse everything, or ask the assistant in English, हिंदी or Hinglish. Type or speak.</p>
+      </div>
+      <div class="shop-grid">
+        <div class="assistant-col">
+          <div class="assistant-card">
+            <div class="ahead"><i class="sq"></i><span>Shop assistant</span></div>
+            <section id="chat" class="chat" aria-live="polite" aria-label="Conversation">
+              <div class="bubble assistant">Namaste! Welcome. How can I help you today?</div>
+            </section>
+            <div class="chips" aria-label="Try asking">
+              <button type="button" class="chip" data-q="Show me kurtis under ₹1500">Kurtis under ₹1500</button>
+              <button type="button" class="chip" data-q="डेनिम जैकेट कितने की है?">डेनिम जैकेट कितने की है?</button>
+              <button type="button" class="chip" data-q="Return policy kya hai?">Return policy kya hai?</button>
+            </div>
+            <form id="chat-form">
+              <label class="sr-only" for="message">Message</label>
+              <input id="message" type="text" placeholder="Type in English, Hindi or Hinglish…" autocomplete="off" maxlength="2000">
+              <button type="submit" class="send">Send</button>
+              <button id="mic" type="button" class="mic">Speak</button>
+            </form>
+            <p id="status" class="status" role="status">You can type or use the microphone.</p>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <section id="product-section" class="product-section" aria-labelledby="products-title">
+            <div class="cat-head">
+              <h3 id="products-title">All products</h3>
+              <button id="filter-clear" type="button" class="link-btn">Clear filters</button>
+            </div>
+            <div class="filters" aria-label="Filter products">
+              <input id="filter-search" type="search" placeholder="Search products" aria-label="Search products">
+              <select id="filter-category" aria-label="Category"><option value="">All categories</option></select>
+              <select id="filter-color" aria-label="Colour"><option value="">All colours</option></select>
+              <select id="filter-size" aria-label="Size"><option value="">All sizes</option></select>
+              <input id="filter-min" type="number" min="0" placeholder="Min ₹" aria-label="Minimum price">
+              <input id="filter-max" type="number" min="0" placeholder="Max ₹" aria-label="Maximum price">
+            </div>
+            <div id="products" class="products"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CAMPAIGN -->
+    <section class="sec framed campaign" id="campaign" aria-label="About the assistant">
+      <div class="frame">
+        <div class="poster">
+          <div class="pimg" role="img" aria-label="Overhead photo of a skater crossing a zebra crossing between pedestrians"></div>
+          <svg class="pstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
+          <span class="pclose" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></span>
+          <div class="hotspot"><button type="button" class="hs-chip" data-search="T Shirt">Shop the tee</button></div>
+          <div class="pmark bk" aria-hidden="true">Fashion Shop</div>
+        </div>
+        <div class="copy">
+          <div class="label"><i class="sq"></i><span>Voice · Chat · Phone</span></div>
+          <h2 class="camp-h"><span class="cl1 bk">Ask us in</span><span class="cl2 it">Hinglish.</span></h2>
+          <p class="camp-p">Type or speak in English, हिंदी or Hinglish. The assistant finds your size, checks stock and offers, and tracks your order.</p>
+          <a class="btn light" href="#shop" data-go="3" data-focus-chat><span class="bl">Start chatting</span><svg class="arr" viewBox="0 0 25 20" aria-hidden="true"><path d="M1 10h21M14 2l8 8-8 8"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-mark bk">Fashion Shop</div>
+    <nav class="foot-links" aria-label="Footer">
+      <button type="button" id="track-link" class="link-btn">Track an order</button>
+      <a href="#shop" data-go="3">Shop</a>
+      <a href="/admin.html">Shop admin</a>
+    </nav>
+    <p class="foot-note">Sample inventory and policies are included. Replace them with your shop's real data.</p>
+  </footer>
+
+  <!-- Cart, checkout, order tracking and account (opens from the bag icon) -->
+  <aside id="cart-panel" class="cart-panel drawer" aria-label="Your cart" hidden>
+    <div class="cart-heading"><h2 class="bk">Your cart</h2><button id="cart-close" class="link-btn" type="button">Close</button></div>
+    <div id="cart-items"></div>
+    <p id="cart-total" class="cart-total">Total: ₹0</p>
+    <form id="checkout-form" class="checkout-form">
+      <h3>Checkout</h3>
+      <input name="customer_name" placeholder="Your name" required aria-label="Your name" autocomplete="name">
+      <input name="phone" placeholder="Phone number" required aria-label="Phone number" autocomplete="tel">
+      <select id="saved-address" aria-label="Use a saved address" hidden><option value="">Use a saved address…</option></select>
+      <textarea name="address" placeholder="Delivery address" required aria-label="Delivery address" autocomplete="street-address"></textarea>
+      <fieldset class="payment-methods">
+        <legend>Payment</legend>
+        <label id="pay-online-option" hidden><input type="radio" name="payment_method" value="online"> Pay online (UPI, card, netbanking)</label>
+        <label id="pay-cod-option" hidden><input type="radio" name="payment_method" value="cod"> Cash on delivery</label>
+        <p id="payment-test-note" class="note" hidden>Test mode: no real money is charged.</p>
+      </fieldset>
+      <label id="whatsapp-updates-option" class="consent-check" hidden><input type="checkbox" name="whatsapp_updates"> Send me order updates on WhatsApp/SMS (reply STOP any time)</label>
+      <button id="place-order" type="submit">Place order</button>
+    </form>
+    <p id="checkout-status" class="status" role="status"></p>
+    <button id="pay-now" type="button" hidden>Pay now</button>
+    <section class="panel order-tracker" id="order-tracker">
+      <h3>Track an order</h3>
+      <form id="track-order-form">
+        <input id="track-order-number" placeholder="Order number (e.g. FS-AB12CD34)" required aria-label="Order number">
+        <input id="track-order-phone" placeholder="Phone number used at checkout" required aria-label="Phone number used at checkout">
+        <button type="submit" class="secondary">Check status</button>
+      </form>
+      <p id="order-track-status" class="status" role="status"></p>
+    </section>
+    <section id="account-section" class="panel account-panel" hidden>
+      <h3>Your account</h3>
+      <div id="account-signed-out">
+        <p class="note">Sign in with your mobile number to see your orders and save addresses. Orders you placed earlier with this number are added too.</p>
+        <form id="code-request-form" class="auth-form">
+          <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required maxlength="20"></label>
+          <button type="submit" class="secondary">Send sign-in code</button>
+        </form>
+        <form id="code-verify-form" class="auth-form" hidden>
+          <label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required maxlength="7"></label>
+          <button type="submit">Sign in</button>
+        </form>
+      </div>
+      <div id="account-signed-in" hidden>
+        <div class="signed-in"><span id="account-phone"></span><button id="account-logout" type="button" class="secondary">Sign out</button></div>
+        <h3>Your orders</h3><ul id="account-orders" class="account-list"></ul>
+        <h3>Saved addresses</h3><ul id="account-addresses" class="account-list"></ul>
+        <form id="address-form" class="auth-form">
+          <input name="label" placeholder="Label (Home, Office)" maxlength="40" aria-label="Address label">
+          <textarea name="address" placeholder="Full address with PIN code" required minlength="10" maxlength="500" aria-label="Address"></textarea>
+          <button type="submit" class="secondary">Save address</button>
+        </form>
+      </div>
+      <p id="account-status" class="status" role="status"></p>
+    </section>
+  </aside>
+  <div class="backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <script src="script.js?v=7"></script>
+  <script src="site.js?v=7"></script>
+</body>
+</html>

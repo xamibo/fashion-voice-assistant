@@ -1,0 +1,11 @@
+name,category,color,size,price,stock,description,image_url
+Classic Cotton Shirt,Shirt,White,"S,M,L,XL",799,12,Comfortable cotton shirt for everyday wear,/products/classic-cotton-shirt.jpg
+Slim Fit Jeans,Jeans,Blue,"28,30,32,34",1299,8,Stretch denim slim fit jeans,/products/slim-fit-jeans.jpg
+Printed Kurti,Kurti,Red,"S,M,L,XL",999,10,Casual printed kurti,/products/printed-kurti.jpg
+Winter Hoodie,Hoodie,Black,"M,L,XL",1499,5,Soft warm hoodie,/products/winter-hoodie.jpg
+Floral Summer Dress,Dress,Yellow,"S,M,L",1599,4,Light floral dress for summer,/products/floral-summer-dress.jpg
+Basic T Shirt,T-Shirt,Black,"S,M,L,XL",499,20,Everyday cotton t shirt,/products/basic-t-shirt.jpg
+Formal Trousers,Trousers,Navy,"30,32,34,36",1199,7,Smart formal trousers,/products/formal-trousers.jpg
+Denim Jacket,Jacket,Blue,"M,L,XL",1899,3,Classic denim jacket,/products/denim-jacket.jpg
+Ethnic Anarkali,Kurti,Pink,"S,M,L,XL",1799,6,Traditional Anarkali outfit,/products/ethnic-anarkali.jpg
+Casual Checked Shirt,Shirt,Green,"M,L,XL",899,9,Checked casual shirt,/products/casual-checked-shirt.jpg

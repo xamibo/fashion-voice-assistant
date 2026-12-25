@@ -1,0 +1,14 @@
+venv/
+.env
+.env.*
+!.env.example
+**/__pycache__/
+*.py[cod]
+.git/
+.github/
+.cache/
+.playwright-cli/
+data/shop.db*
+data/vector_store/
+tests/
+docs/

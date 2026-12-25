@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: fashion_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_POSTGRES_URL: postgresql+psycopg://postgres:testpass@127.0.0.1:5432/fashion_test
+      # No real keys in CI: Gemini, Twilio and Razorpay are faked in the tests.
+      GEMINI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install pyflakes
+      - name: Lint
+        run: python -m pyflakes backend tests scripts
+      - name: Check the frontend scripts parse
+        run: for f in frontend/*.js; do node --check "$f"; done
+      - name: Tests (SQLite)
+        run: python -m unittest discover -s tests -v
+      - name: Tests (PostgreSQL)
+        run: python -m unittest discover -s tests -p "test_postgres.py" -v
+      - name: Migrations match the schema
+        run: |
+          python - <<'PY'
+          from alembic.autogenerate import compare_metadata
+          from alembic.migration import MigrationContext
+          from sqlalchemy import create_engine
+          import os
+          from backend.core import database, migrate, schema
+          database.database_url = lambda: os.environ["TEST_POSTGRES_URL"]
+          engine = create_engine(os.environ["TEST_POSTGRES_URL"])
+          with engine.begin() as c:
+              c.exec_driver_sql("DROP SCHEMA public CASCADE; CREATE SCHEMA public")
+          migrate.upgrade()          # build the database from the migration files alone
+          with engine.connect() as c:
+              diff = compare_metadata(MigrationContext.configure(c), schema.metadata)
+          assert not diff, f"schema.py and migrations differ - run alembic revision --autogenerate: {diff}"
+          print("Migrations match schema.py")
+          PY
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t fashion-shop:ci .

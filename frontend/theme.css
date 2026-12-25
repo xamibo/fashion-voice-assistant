@@ -1,0 +1,29 @@
+/* "Raw denim" theme for the admin and payment pages (loaded after style.css). */
+@font-face{font-family:"Archivo Black";src:url("/fonts/archivo-black.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url("/fonts/archivo-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#ECEAE7;--sheet:#BFBAB6;--ink:#151919;--mid:#565957;--accent:#4F7FAE;--line:#3A3F3F}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,"Nirmala UI",sans-serif;-webkit-font-smoothing:antialiased}
+.app,.metric,.panel,.transcript,.account-list li,.payment-methods,.chart-tooltip{border-radius:0}
+.app{box-shadow:none;border:1px solid #D3D0CC;background:#F6F5F3}
+.logo{border-radius:0;background:var(--ink);font-family:"Archivo Black",sans-serif}
+h1,.panel h2{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
+.panel h3,th{text-transform:uppercase;font-weight:800;font-size:12px;letter-spacing:.02em}
+header{border-bottom-color:#D3D0CC} header a,.admin-link a{color:var(--ink);font-weight:700}
+.metric,.panel{border-color:#D3D0CC;background:#fff}
+.metric span{color:var(--mid);text-transform:uppercase;font-weight:700;font-size:12px}
+.metric strong{font-weight:800}
+header p,.status,.note,.metric small{color:var(--mid)}
+input,textarea,select{border-radius:0!important;border-color:#A9A7A3!important;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+button{--cut:8px;border-radius:0;background:linear-gradient(45deg,var(--accent) 50%,var(--ink) 50.5%);background-size:260% 260%;background-position:100% 0;
+  color:var(--bg);text-transform:uppercase;font-weight:700;letter-spacing:.02em;font-size:12px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);transition:background-position .13s linear}
+button.secondary,.mic{color:var(--ink);background:linear-gradient(45deg,var(--accent) 50%,transparent 50.5%) 100% 0/260% 260% no-repeat;
+  box-shadow:inset 0 0 0 1.5px var(--ink)}
+button:hover,button.secondary:hover{background-position:0 100%;transition-duration:.05s}
+th,td{border-bottom-color:#E3E0DC}
+.sales-chart .bar{fill:var(--accent)} .sales-chart .hit:hover + .bar,.sales-chart .hit:focus + .bar{fill:#3D6893}
+.sales-chart .grid{stroke:#E3E0DC} .chart-tooltip{background:var(--ink)}
+.turn.flagged{background:#EEF3F8}
+.pay-page .panel{border:1px solid #D3D0CC}
+@media (prefers-reduced-motion:reduce){button{transition:none}}

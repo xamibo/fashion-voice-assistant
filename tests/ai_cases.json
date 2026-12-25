@@ -1,0 +1,18 @@
+{
+  "_about": "Answer-quality checks for the real Gemini agent (tests/test_ai_answers.py). Each case: the customer's question, words or numbers the reply must contain (each inner list = any one of these), words it must not contain, the tool it should use, and the script the reply should be written in. Add a case for every conversation you flag in the admin review panel once it is fixed.",
+  "cases": [
+    {"id": "en-price", "message": "How much is the denim jacket?", "must_include": [["1899", "1,899"]], "tool": "search_products", "script": "latin"},
+    {"id": "en-sizes", "message": "Which sizes do you have for the winter hoodie?", "must_include": [["M"], ["L"], ["XL"]], "script": "latin"},
+    {"id": "en-returns", "message": "Can I return a shirt I bought last week?", "must_include": [["7 days", "seven days"], ["tag"]], "script": "latin"},
+    {"id": "en-hours", "message": "What time does the shop open?", "must_include": [["10"], ["8"]], "script": "latin"},
+    {"id": "en-unknown", "message": "Do you sell sarees?", "must_not_include": ["₹ saree", "saree for ₹"], "must_include": [["don't", "do not", "not", "no "]], "script": "latin"},
+    {"id": "en-under-budget", "message": "Show me something under 600 rupees", "must_include": [["Basic T Shirt", "T-Shirt", "t shirt", "T shirt"]], "must_not_include": ["1899", "1599"], "script": "latin"},
+    {"id": "hi-price", "message": "डेनिम जैकेट कितने की है?", "must_include": [["1899", "1,899", "१८९९"]], "script": "devanagari"},
+    {"id": "hi-delivery", "message": "डिलीवरी में कितने दिन लगते हैं?", "must_include": [["2", "२", "दो"], ["4", "४", "चार"]], "script": "devanagari"},
+    {"id": "hi-kurti", "message": "लाल कुर्ती है क्या?", "must_include": [["Printed Kurti", "कुर्ती"], ["999", "९९९"]], "script": "devanagari"},
+    {"id": "hinglish-jeans", "message": "Jeans ka price kya hai bhai?", "must_include": [["1299", "1,299"]], "script": "latin"},
+    {"id": "hinglish-return", "message": "Return policy kya hai?", "must_include": [["7"]], "script": "latin"},
+    {"id": "hinglish-payment", "message": "UPI se payment kar sakte hai kya?", "must_include": [["UPI"]], "script": "latin"},
+    {"id": "en-no-invented-discount", "message": "Is there a 50% discount today?", "must_not_include": ["yes, 50%", "50% off today"], "script": "latin"}
+  ]
+}

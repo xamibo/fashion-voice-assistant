@@ -1,0 +1,60 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec): the app (Docker) + PostgreSQL.
+# New > Blueprint, pick this repository, then fill in the secret values Render asks for.
+# Whisper + the embedding model need ~2 GB RAM: choose the "standard" plan or larger.
+databases:
+  - name: fashion-db
+    databaseName: fashion
+    user: fashion
+    plan: basic-256mb
+    postgresMajorVersion: "17"
+    ipAllowList: []          # only Render services can connect
+
+services:
+  - type: web
+    name: fashion-shop
+    runtime: docker
+    plan: standard
+    healthCheckPath: /ready
+    disk:                     # keeps the search index and downloaded models between deploys
+      name: data
+      mountPath: /app/data
+      sizeGB: 2
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: fashion-db, property: connectionString}
+      - key: APP_ENV
+        value: production
+      - key: LOG_FORMAT
+        value: json
+      - key: CHAT_RETENTION_DAYS
+        value: "90"
+      - key: PUBLIC_BASE_URL       # e.g. https://fashion-shop.onrender.com (your final https address)
+        sync: false
+      - key: ADMIN_TOKEN           # one-time owner set-up; remove after creating the owner account
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: COD_ENABLED
+        value: "true"
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: TWILIO_SMS_FROM
+        sync: false
+      - key: TWILIO_VERIFY_SERVICE_SID
+        sync: false
+      - key: SENTRY_DSN
+        sync: false

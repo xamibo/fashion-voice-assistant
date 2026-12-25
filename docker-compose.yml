@@ -1,0 +1,41 @@
+# Local production-like stack: the app + PostgreSQL.
+#   copy .env.example to .env, set POSTGRES_PASSWORD (and your keys), then:
+#   docker compose up --build        ->  http://127.0.0.1:8000
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fashion
+      POSTGRES_USER: fashion
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fashion -d fashion"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://fashion:${POSTGRES_PASSWORD}@db:5432/fashion
+      APP_ENV: ${APP_ENV:-production}
+      # Plain http on localhost: allow sign-in cookies without HTTPS. Remove behind HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - vector_store:/app/data/vector_store
+      - model_cache:/app/data/.cache
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  vector_store:
+  model_cache:

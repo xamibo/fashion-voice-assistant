@@ -1,0 +1,21 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+requests
+faster-whisper
+twilio
+
+# Google Gemini API (language model + tool calling)
+google-genai>=3.0,<4.0
+
+# Multilingual embeddings (ONNX Runtime; CPU-friendly) and the persistent vector index
+fastembed>=0.7.1,<1.0
+chromadb>=1.0,<2.0
+
+# Database: SQLite (default) or PostgreSQL via DATABASE_URL; schema changes through Alembic
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg[binary]>=3.2,<4.0
+
+# Optional error reporting (set SENTRY_DSN): pip install "sentry-sdk>=2,<3"
