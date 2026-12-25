@@ -10,8 +10,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     FASTEMBED_CACHE_PATH=/app/data/.cache/fastembed
 
 WORKDIR /app
-# ffmpeg decodes browser voice recordings (webm/ogg) for Whisper.
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg curl \
+# curl is used by the container HEALTHCHECK. (ffmpeg was only needed for Whisper
+# voice decoding, which is disabled on the free tier.)
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
